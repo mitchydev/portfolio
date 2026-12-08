@@ -45,3 +45,34 @@
   display: inline-block;
   margin-inline-end: var(--space-8);
 }
+
+/* Image cards in a responsive grid (see the image-card and image-grid shortcodes). */
+.markdown .image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-16);
+  align-items: start;
+  margin: var(--space-16) 0;
+}
+
+.markdown .image-card {
+  margin: 0;
+  padding: var(--space-8);
+  border: var(--space-1) solid var(--gray-200);
+  border-radius: var(--border-radius);
+  background: var(--gray-100);
+}
+
+.markdown .image-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--border-radius);
+  background: #fff;
+}
+
+.markdown .image-card figcaption {
+  margin-top: var(--space-8);
+  font-size: var(--font-size-smaller);
+  text-align: center;
+}

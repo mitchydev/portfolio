@@ -1,0 +1,12 @@
+{{- /*
+  An image in a card that links to the full-size file.
+  Params: src (path under static/), alt, caption (optional)
+*/ -}}
+<figure class="image-card">
+  <a href="{{ .Get "src" | relURL }}" target="_blank" rel="noopener">
+    <img src="{{ .Get "src" | relURL }}" alt="{{ .Get "alt" }}" loading="lazy">
+  </a>
+  {{- with .Get "caption" }}
+  <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>

@@ -66,3 +66,7 @@ Some big risks left are:
 3. **The dev server is exposed**: the development server (the tool that runs the frontend on our laptops) can be reached by anyone on the same network, without encryption. We are working on getting this on a server.
 4. **Gmail's daily limit**: about 500 emails a day can be used up, which blocks all sign-ups.
 5. **Holding a room all day**: a script can end and re-reserve a room over and over.
+
+{{< image-grid >}}
+{{< image-card src="security/data-flow-diagram.png" alt="Data-flow diagram with trust boundaries. The student's browser (not trusted) holds the React app. Our trusted server holds the Flask API, the .env file and the MySQL database. Outside it are the Vite dev server, an admin with a shell, GitHub, Gmail SMTP and the student's Grinnell inbox." caption="Data-flow diagram, generated in collaboration with Claude Code" >}}
+{{< /image-grid >}}
