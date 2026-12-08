@@ -26,11 +26,11 @@ Claude Code implemented the secure features and helped me with the threat model.
 
 ### Competency Demonstration
 
-A threat model is a written list of the ways someone could attack a system, what stops each attack, and what risk is left over. I used the four questions from class on the slides.
+A threat model is a written list of the ways someone could attack a system, what stops each attack, and what risk is left over. We used the four questions from class on the slides.
 
 #### 1. What are we building?
 
-I drew a data-flow diagram, a picture of where data moves: from the student's browser to our Flask server (the Python program that answers the app's requests), to the MySQL database, to Gmail (which sends sign-up codes), and to GitHub (where the code lives). I marked the trust boundaries, the places where data crosses from something we don't control into something we do, such as browser to server. Then I listed:
+We drew a data-flow diagram, a picture of where data moves: from the student's browser to our Flask server (the Python program that answers the app's requests), to the MySQL database, to Gmail (which sends sign-up codes), and to GitHub (where the code lives). We marked the trust boundaries, the places where data crosses from something we don't control into something we do, such as browser to server. Then we listed:
 
 1. the entry points (every way in): each API route, the admin command, and the `.env` file that holds our passwords and keys
 2. the assets (what's worth protecting): passwords, logins, rooms and the secret keys
@@ -38,7 +38,7 @@ I drew a data-flow diagram, a picture of where data moves: from the student's br
 
 #### 2. What can go wrong?
 
-I wrote 36 threats, each as one sentence: "an actor does an action to attack an asset, to cause an effect." To make sure I didn't skip a whole kind of attack, I used STRIDE as a checklist:
+We wrote 36 threats, each as one sentence: "an actor does an action to attack an asset, to cause an effect." To make sure we didn't skip a whole kind of attack, we used STRIDE as a checklist:
 
 - **Spoofing**: pretending to be someone else
 - **Tampering**: changing data you shouldn't
@@ -57,7 +57,7 @@ Each threat lists its defense and the test that proves the defense works. Some e
 
 #### 4. Was it enough?
 
-I wrote a plan first and had it reviewed against the code. The review had 16 findings, and I adopted all of them. One finding was that accounts made before we switched to email login (plain usernames like "admin") could still log in, even though our README said they couldn't. I fixed it: login now refuses anything that isn't a Grinnell email, and new tests show an old admin account can't get in.
+We wrote a plan first and had it reviewed against the code. The review had 16 findings, and we adopted all of them. One finding was that accounts made before we switched to email login (plain usernames like "admin") could still log in, even though our README said they couldn't. We fixed it: login now refuses anything that isn't a Grinnell email, and new tests show an old admin account can't get in.
 
 Some big risks left are:
 

@@ -26,7 +26,7 @@ Formal verification means proving code correct mathematically, for every possibl
 
 **What we verified:** the sign-up code check. When you sign up, we email you a 6-digit code. It works for 15 minutes, allows 5 wrong guesses, and works only once.
 
-**How I verified it:** I wrote six rules the check must always follow and proved them in Lean. Lean is the proof assistant we have been talking about: a program that checks a mathematical proof one step at a time and rejects it if any step is wrong. The most important rule is that out of all one million possible codes, at most 5 could ever be accepted, no matter what anyone guesses.
+**How we verified it:** We wrote six rules the check must always follow and proved them in Lean. Lean is the proof assistant we have been talking about: a program that checks a mathematical proof one step at a time and rejects it if any step is wrong. The most important rule is that out of all one million possible codes, at most 5 could ever be accepted, no matter what anyone guesses.
 
 A proof only matters if it's about the code that actually runs. So Claude connected the two:
 
@@ -36,7 +36,7 @@ A proof only matters if it's about the code that actually runs. So Claude connec
 - The database code can't be proved in Lean, so we tested it against the rules in two ways. First, every possible sequence of up to 4 sign-up steps (780 sequences). Second, Hypothesis, a property-based testing tool: it generates many random inputs and checks that a rule always holds.
 - GitHub rebuilds and re-checks the proofs on every push (CI, continuous integration).
 
-We wrote a plan and had it reviewed through planning, revising, and implementing. It pointed out three things, and I fixed each one with Claude Code.
+We wrote a plan and had it reviewed through planning, revising, and implementing. It pointed out three things, and we fixed each one with Claude Code.
 
 - A hand-written copy of the model in Python wouldn't itself be checked, so Lean now generates the table instead.
 - One rule was stated too strongly.
