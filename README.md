@@ -44,3 +44,7 @@ Each competency has an icon showing where it stands: ❌ not done, ⏭️ next u
 ## Links to the project code
 
 The pages link to our group project repository, `grinnell-csc324-fall-2026/room-reserve`, at specific commits. That repository is private to the course organization, so those links only open for people with access to it.
+
+---
+
+This README was written by Claude Code on my behalf.
