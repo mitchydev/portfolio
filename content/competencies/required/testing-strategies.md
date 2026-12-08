@@ -14,7 +14,7 @@ status = 'ongoing'
 
 ### Location
 
-`backend/tests/test_app.py` (Flask backend, `backend/src/`) and `backend/.coveragerc`
+[`backend/tests/`](https://github.com/grinnell-csc324-fall-2026/room-reserve/tree/76cb9cb2e9df3d6d4059b473e28a86328c2656bb/backend/tests) (`test_app.py`, `test_passwords.py`, `test_verification.py`) for the Flask backend in `backend/src/`, plus [`backend/.coveragerc`](https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/76cb9cb2e9df3d6d4059b473e28a86328c2656bb/backend/.coveragerc)
 
 ### My contributions
 
@@ -26,9 +26,13 @@ Claude Code and Cowork worked with me extensively to develop a comprehensive tes
 
 ### Competency Demonstration
 
-Claude Code and I wrote the tests for a newly secured Flask backend with 107 tests spanning 27 classes. The coverage of these is 445 of 445 statements and 92 of 92 branches (so 100%), and `branch = True` means that it checks every if/else path and not just every line. Most are API tests that send requests through Flask’s test client against a temporary SQLite copy, so the real database is never actually touched. Others are config tests and time tests (a mocked clock), and many are threat-based, with a docstring naming the attacker and the asset. The only uncovered line of code is the `if __name__ == "__main__":` block (`app.py` lines 527–538), which just calls `app.run()` to start the server. I moved its one real decision, HTTPS on or off, into `pick_ssl_context()` so that it is tested.
+The backend now has 193 tests. Coverage is 703 of 703 statements and 144 of 144 branches, so 100%. `branch = True` means it checks every if/else path, not just every line. Most of the tests are API tests. They send requests through Flask's test client to a throwaway MySQL database, so the real data is never touched.
 
-The build enforces 100% in `.coveragerc`:
+Many of the tests are named after an attacker, like `StolenCookieTests` or `SqlInjectionTests`. Some use a fake clock to test reservations expiring and the 1 am reset. Some test the password hashers, and others try every order of sign-up code guesses.
+
+To make sure the tests catch bugs, we planted 8 bugs on purpose. The tests caught all of them.
+
+The build fails if coverage drops below 100%:
 
 ```ini
 [report]
@@ -37,5 +41,3 @@ exclude_lines =
     pragma: no cover
     if __name__ == .__main__.:
 ```
-
-Although at the time of writing this competency this 100% does not mean no bugs. One test is marked `@unittest.expectedFailure` because it found a real bug in Myles’s `seed.py`, where building room counts are doubled (NHSSC says 54 rooms but has 27). The test records the bug without breaking the build, and `unittest` will flag it once it’s fixed.
