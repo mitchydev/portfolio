@@ -1,7 +1,7 @@
 +++
 draft = false
 title = 'Medium Scale Abstraction'
-status = 'needs-revision'
+status = 'pending'
 +++
 
 > Choose a part of the project that you (co-)wrote that employs medium-scale abstraction.
@@ -14,36 +14,39 @@ status = 'needs-revision'
 
 ### Location
 
-`backend/src/passwords.py` lines 59-69
+[`backend/src/passwords/`](https://github.com/grinnell-csc324-fall-2026/room-reserve/tree/76cb9cb2e9df3d6d4059b473e28a86328c2656bb/backend/src/passwords), mainly `base.py` and `manager.py`
 
 ### My contributions
 
+I designed and wrote the passwords package in [PR 28](https://github.com/grinnell-csc324-fall-2026/room-reserve/pull/28). It replaced my earlier single file, `passwords.py`. I also wrote the tests for it in `backend/tests/test_passwords.py`, plus the login tests that use it.
+
 ### Generative AI use
 
-Claude Code developed the code with me using open source libraries.
+Claude Code wrote the code alongside me.
 
 ### Competency Demonstration
 
-`passwords.py` hides the whole password-handling process behind two functions. A website must never store passwords as plain text because anyone who got the database file could read them all. Instead it stores a hash (the scrambled one-way version of the password that cannot be turned back into the original).
+The passwords package hides how passwords are hashed and checked from the backend side. `app.py` and `accounts.py` only ever talk to one object, a `PasswordManager`. They never know which algorithm made a user’s hash.
 
-Argon2id is the hashing algorithm I chose:
+There are three layers to this:
 
-- It is deliberately slow and memory-hungry, which makes guessing millions of passwords expensive for an attacker.
-- Each hash also includes a “salt,” a random value mixed in so that two users with the same password get different hashes. The salt is stored inside the hash string, so no other code has to keep track of it.
-
-All of this comes from the `argon2-cffi` library, which we use through its `PasswordHasher` class with the library’s default settings. The rest of the app never sees any of it, and only calls `hash_password(password)` at sign-up and `check_password(stored_hash, password)` at login.
-
-The second thing the abstraction hides is how the library reports a wrong password. `argon2-cffi` doesn’t return false. It raises an exception called `VerificationError`, so every caller would otherwise need its own `try/except`. This function catches it once and turns it into a plain true or false.
+- `base.py` defines `PasswordHasher`, an abstract base class with four methods: `hash`, `verify`, `recognizes` and `needs_rehash`. Because it uses Python’s `abc` module (Abstract Base Classes, specific methods required), Python refuses to create a hasher that is missing any of them.
+- `argon2_hasher.py` and `bcrypt_hasher.py` are two implementations of that interface. `factory.py` picks which one makes new hashes from the `ROOM_RESERVE_PASSWORD_HASHER` setting.
+- `manager.py` holds one preferred hasher and a list of accepted ones. Every new hash comes from the preferred hasher. To check a password, the manager finds the accepted hasher that recognizes the stored hash by its label (`$argon2id$` or `$2b$`) and lets that hasher verify it.
 
 ```python
-def check_password(stored_hash, password):
-    """Return True if password matches stored_hash, otherwise False."""
-    try:
-        return hasher.verify(stored_hash, password)
-    except VerificationError:  # the library raises this for a wrong password
+def verify(self, stored_hash, password):
+    hasher = self._hasher_for(stored_hash)
+    if hasher is None:
+        log.warning("A stored password hash was not recognized by any accepted hasher")
         return False
+    return hasher.verify(stored_hash, password)
 ```
 
-This matters because `app.py` only calls these functions in `register()` and `login()`, so switching to another hashing library would only change `passwords.py` and `requirements.txt`. The database works the same way. Moving from SQLite would only need a new URL and a driver.
+The interface also hides how each library reports a wrong password. `argon2-cffi` raises an exception, but the interface promises that `verify` never raises. A wrong password, a damaged hash or an unknown hash all come back as `False`, so login turns them into a normal 401 instead of a crash.
 
-The limit is that this only covers my tables. The room code calls `sqlite3` directly, so it isn’t abstracted yet. This is known issue #20.
+This serves the larger program because hashing algorithms get weaker over time.
+
+To switch algorithms, we change one setting; no code changes. Old hashes still work because the old hasher stays in the accepted list. `accounts.authenticate` then quietly replaces an old hash with a new one the next time that person logs in, which is the only moment we know their password.
+
+Claude tested that the routes really don't depend on the algorithm: `test_sign_up_and_login_work_with_a_hasher_the_routes_do_not_know` plugs in a fake hasher, and sign-up and login still work.
