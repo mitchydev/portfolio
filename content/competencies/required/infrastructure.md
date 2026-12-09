@@ -1,7 +1,7 @@
 +++
 draft = false
 title = 'Infrastructure'
-status = 'pending'
+status = 'approved'
 +++
 
 > - What development tools did you use through process to help write code and automate the build/deployment process?

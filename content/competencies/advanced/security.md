@@ -1,7 +1,7 @@
 +++
 draft = false
 title = 'Security'
-status = 'pending'
+status = 'approved'
 +++
 
 > Run a threat model analysis on your project.
