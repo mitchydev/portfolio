@@ -1,7 +1,7 @@
 +++
 draft = false
 title = 'Evaluation'
-status = 'not-done'
+status = 'pending'
 +++
 
 > Identify relevant artifacts from the human-centered design process that address the following points.
@@ -26,8 +26,17 @@ No AI was used for Evaluation.
 
 ### Competency Demonstration
 
-Our user study had each of us test one research question on students over one week. A research question is the one thing a test tries to find out. We had students click through our hand-drawn prototype and watched what they did.
+For our final evaluation, I did a heuristic evaluation with a friend who's a student here, so a potential user of our app. They spent about 10–15 minutes finding an open room in Noyce, signing up, using the map to find a room in HSSC, and saving a room. Then they filled out my worksheet based on Nielsen's 10 usability heuristics, rating each one from 0 (no problem) to 4 (really bad). Here's how they scored it:
 
-The results showed that students would scan a QR code (a barcode a phone camera reads), tap reserve, and set an optional end time, but they did not want to log in. Because the end time was optional, a room could stay "taken" forever. Students also expected saved rooms in the middle of the bottom bar.
+1. **Visibility of system status (0):** they could tell if a room was open, and it was easy to navigate.
+2. **Match between the system and the real world (2):** they didn't know what "NHSSC" meant at first.
+3. **User control and freedom (0):** it was easy to undo a reservation.
+4. **Consistency and standards (1):** the map looks completely different from the rest of the app.
+5. **Error prevention (2):** nothing stops you from reserving a room you're not actually in, or the wrong one.
+6. **Recognition rather than recall (0):** it was pretty intuitive.
+7. **Flexibility and efficiency of use (0):** they liked the saved rooms feature.
+8. **Aesthetic and minimalist design (0):** the screen was easy to read.
+9. **Help users recover from errors (0):** no problems.
+10. **Help and documentation (3):** there's no tutorial on how the app works.
 
-The main points for future development were to limit how long a reservation lasts and to put saved rooms in the middle tab. We built both: reservations last at most 4 hours and are all cleared at 1 am. What's still left is making login faster and adding QR check-in.
+The most confusing part for them was the map, because they didn't get the point of it, and their favorite part was saving rooms. For future development, we'd add a quick tutorial for first-time users and write out full building names, like "North HSSC." We'd also make the map look like the rest of the app and show why it's useful, and add a check that you're actually at the room before you can reserve it. Last, we'd show your saved rooms and current reservation on your account page.
