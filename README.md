@@ -9,7 +9,20 @@ This is my CSC 324 (Software Design and Development, Fall 2026) portfolio, built
 - **Claude also helped with presentation.** It formatted code snippets, made the links to our project repo, and wrote the image captions, the image descriptions for screen readers, and the short labels in the status key.
 - **AI use in the project itself** (the code, tests and documents the competencies point to) is described on each competency page under "Generative AI use."
 
-## How to run the website
+## View it without installing anything
+
+A ready-to-open copy of the site is in the [`site/`](site/) folder, so Hugo is not needed.
+
+1. Download this repo: on GitHub, click **Code → Download ZIP**, then unzip it. (Cloning with `git clone https://github.com/mitchydev/portfolio.git` also works, and `--recurse-submodules` is not needed for this.)
+2. Open `site/index.html` in any web browser (double-click it).
+
+The links between pages work offline. The search box in the sidebar may not work when the page is opened as a file. This copy is a snapshot of the latest build. It is regenerated with:
+
+```bash
+HUGO_UGLYURLS=true HUGO_RELATIVEURLS=true hugo --minify --baseURL "/" --destination site
+```
+
+## Or run it with Hugo
 
 You need [Hugo](https://gohugo.io/installation/) (the **extended** edition, version 0.158 or newer; I built it with 0.169.0) and Git.
 
