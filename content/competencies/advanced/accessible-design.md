@@ -1,7 +1,7 @@
 +++
 draft = false
 title = 'Accessible Design'
-status = 'pending'
+status = 'approved'
 +++
 
 > Identify a portion of the user interface that you designed.
