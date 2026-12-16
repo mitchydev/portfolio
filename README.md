@@ -27,14 +27,18 @@ HUGO_UGLYURLS=true HUGO_RELATIVEURLS=true hugo --minify --baseURL "/" --destinat
 You need [Hugo](https://gohugo.io/installation/) (the **extended** edition, version 0.158 or newer; I built it with 0.169.0) and Git.
 
 ```bash
-git clone --recurse-submodules https://github.com/mitchydev/portfolio.git
-cd portfolio
+git clone --recurse-submodules https://github.com/mitchydev/portfolio.git mitchydev-portfolio
+cd mitchydev-portfolio
 hugo server
 ```
 
-Then open **http://localhost:1313/portfolio/** in a browser. The `/portfolio/` at the end is required. Press `Ctrl+C` in the terminal to stop the server.
+Then open the address Hugo prints on the line that starts with `Web Server is available at`. It is usually **http://localhost:1313/portfolio/**. The `/portfolio/` at the end is required. Press `Ctrl+C` in the terminal to stop the server.
 
-- If you cloned without `--recurse-submodules`, the theme folder will be empty. Run `git submodule update --init` and try again.
+If the page says "Page not found" or is blank:
+
+- **Clone into a new folder.** The commands above clone into `mitchydev-portfolio` on purpose. If you already have a folder named `portfolio`, for example another student's portfolio, a plain `git clone` stops with "destination path 'portfolio' already exists", and `cd portfolio` then opens that other folder.
+- **Use `git clone`, not Download ZIP.** GitHub's ZIP download leaves out the theme, so every page comes out blank. If you cloned without `--recurse-submodules`, the theme folder is also empty. Run `git submodule update --init` and try again.
+- **Check your Hugo version** with `hugo version`. It must be 0.158 or newer.
 - On a Mac, `brew install hugo` installs a suitable version.
 - `hugo --minify` builds the finished site into a `public/` folder instead of serving it.
 
