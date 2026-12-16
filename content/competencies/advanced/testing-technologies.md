@@ -43,3 +43,27 @@ We wrote a plan and had it reviewed through planning, revising, and implementing
 - Lean treats an unfinished proof as only a warning, so the build now treats warnings as errors.
 
 We (Claude Code and I) used mutation testing: we planted 8 bugs on purpose, one at a time, to see if the checks caught them. All 8 were caught. Verification also found a real bug: codes worked up to half a second too long, because MySQL rounds times to the nearest second. That's fixed. It also found the "password swap" (described on the Security page), which is still open.
+
+**Follow-up questions answered:**
+
+**What the Lean proof checks:** it proves that our sign-up code rule, `decide()`, can never accept more than 5 of the 1,000,000 possible codes, no matter what anyone guesses.
+
+```lean
+theorem at_most_n_six_digit_codes_win {n : Nat} (positive : 0 < n) (minutes : Nat)
+    (started : Int) (password : Nat) (attempts : List (Int × Nat)) :
+    ((List.range 1000000).filter fun code =>
+      (answers n (start minutes started code password) attempts).any Option.isSome).length ≤ n
+```
+
+**What the Hypothesis test checks:** it generates random sequences of sign-ups, right and wrong guesses, and waiting, then checks that the real database always matches what the proven rule says should happen.
+
+```python
+STEPS = st.one_of(
+    st.tuples(st.sampled_from(("start", "right", "wrong")), st.sampled_from(EMAILS)),
+    st.tuples(st.just("wait"), st.integers(min_value=0, max_value=20 * 60 * 10**6)),
+)
+
+@given(st.lists(STEPS, max_size=20))
+def test_random_longer_sequences_for_two_emails_match_the_reference(self, steps):
+    self.run_sequence(steps)
+```
