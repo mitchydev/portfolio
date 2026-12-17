@@ -1,7 +1,7 @@
 +++
 draft = false
 title = 'Quality'
-status = 'team'
+status = 'approved'
 +++
 
 ## Quality Sample

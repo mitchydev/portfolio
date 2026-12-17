@@ -1,7 +1,7 @@
 +++
 draft = false
 title = 'Testing Technologies'
-status = 'pending'
+status = 'approved'
 +++
 
 > Use static analysis or formal verification tools to rigorously assert the correctness of a portion of your project.
